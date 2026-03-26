@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product</title>
+<style>
+body{font-family:Arial;text-align:center;padding:50px;}
+img{width:300px;border-radius:10px;}
+button{padding:10px;margin-top:10px;}
+</style>
+</head>
+
+<body>
+
+<img id="img">
+<h2 id="name"></h2>
+<p id="price"></p>
+<button onclick="buy()">Buy Now</button>
+
+<script>
+const products=[
+{id:1,name:"Air Jordan 1",price:250,img:"https://picsum.photos/300?1"},
+{id:2,name:"Nike Air Force 1",price:180,img:"https://picsum.photos/300?2"},
+{id:3,name:"Yeezy Boost 350",price:300,img:"https://picsum.photos/300?3"},
+{id:4,name:"Nike Dunk Low",price:210,img:"https://picsum.photos/300?4"},
+{id:5,name:"Adidas Ultraboost",price:220,img:"https://picsum.photos/300?5"},
+{id:6,name:"Jordan 4 Retro",price:350,img:"https://picsum.photos/300?6"},
+{id:7,name:"Nike Blazer",price:160,img:"https://picsum.photos/300?7"},
+{id:8,name:"Vans Old Skool",price:100,img:"https://picsum.photos/300?8"},
+{id:9,name:"Converse Chuck 70",price:120,img:"https://picsum.photos/300?9"},
+{id:10,name:"Balenciaga Triple S",price:850,img:"https://picsum.photos/300?10"}
+];
+
+const id=localStorage.getItem("productId");
+const product=products.find(p=>p.id==id);
+
+document.getElementById("img").src=product.img;
+document.getElementById("name").innerText=product.name;
+document.getElementById("price").innerText="$"+product.price;
+
+function buy(){
+alert("Order placed!");
+}
+</script>
+
+</body>
+</html>

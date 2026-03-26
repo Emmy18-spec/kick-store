@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign In</title>
+<style>
+body{font-family:Arial;text-align:center;padding:50px;}
+input{display:block;margin:10px auto;padding:10px;width:250px;}
+button{padding:10px 20px;}
+</style>
+</head>
+
+<body>
+
+<h2>Sign In</h2>
+
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+<button onclick="register()">Register</button>
+
+<script>
+function register(){
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+localStorage.setItem(email,password);
+alert("Registered successfully!");
+}
+
+function login(){
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+if(localStorage.getItem(email)===password){
+localStorage.setItem("user",email);
+alert("Login successful!");
+window.location.href="index.html";
+}else{
+alert("Wrong details");
+}
+}
+</script>
+
+</body>
+</html>

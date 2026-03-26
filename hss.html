@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kicks Store</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Arial;background:#fff;color:#111;}
+
+header{
+display:flex;justify-content:space-between;align-items:center;
+padding:20px 50px;border-bottom:1px solid #eee;
+}
+
+nav a{margin-left:20px;text-decoration:none;color:#111;}
+
+.hero{
+height:70vh;
+background:url("https://picsum.photos/1200/600") center/cover;
+display:flex;align-items:center;justify-content:center;
+color:white;font-size:50px;
+}
+
+.container{max-width:1200px;margin:auto;padding:20px;}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.product img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.btn{
+margin-top:10px;
+padding:8px;
+border-radius:20px;
+border:1px solid black;
+cursor:pointer;
+}
+
+/* CART */
+.cart{
+position:fixed;
+right:20px;
+top:80px;
+background:white;
+border:1px solid #ddd;
+padding:15px;
+width:250px;
+border-radius:10px;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.popup-box{
+background:white;
+padding:30px;
+border-radius:10px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>KICKS</h1>
+<nav>
+<a href="#">Home</a>
+<a href="signin.html">Sign In</a>
+</nav>
+</header>
+
+<div class="hero">JUST DO IT.</div>
+
+<div class="container">
+<div class="products" id="products"></div>
+</div>
+
+<!-- CART -->
+<div class="cart">
+<h3>Cart</h3>
+<ul id="cart"></ul>
+<p id="total">$0</p>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="popup-box">
+<h2>Order Successful ✅</h2>
+<button onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<script>
+const products=[
+{id:1,name:"Air Jordan 1",price:250,img:"https://picsum.photos/300?1"},
+{id:2,name:"Nike Air Force 1",price:180,img:"https://picsum.photos/300?2"},
+{id:3,name:"Yeezy Boost 350",price:300,img:"https://picsum.photos/300?3"},
+{id:4,name:"Nike Dunk Low",price:210,img:"https://picsum.photos/300?4"},
+{id:5,name:"Adidas Ultraboost",price:220,img:"https://picsum.photos/300?5"},
+{id:6,name:"Jordan 4 Retro",price:350,img:"https://picsum.photos/300?6"},
+{id:7,name:"Nike Blazer",price:160,img:"https://picsum.photos/300?7"},
+{id:8,name:"Vans Old Skool",price:100,img:"https://picsum.photos/300?8"},
+{id:9,name:"Converse Chuck 70",price:120,img:"https://picsum.photos/300?9"},
+{id:10,name:"Balenciaga Triple S",price:850,img:"https://picsum.photos/300?10"}
+];
+
+const container=document.getElementById("products");
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+let wishlist=JSON.parse(localStorage.getItem("wishlist"))||[];
+
+products.forEach(p=>{
+container.innerHTML+=`
+<div class="product">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>$${p.price}</p>
+
+<button onclick="addToCart(${p.id})">Add</button>
+<button onclick="buyNow()">Buy Now</button>
+<button onclick="addToWishlist(${p.id})">❤️</button>
+</div>`;
+});
+
+function addToCart(id){
+const product=products.find(p=>p.id===id);
+cart.push(product);
+localStorage.setItem("cart",JSON.stringify(cart));
+alert("Added to cart");
+}
+
+function addToWishlist(id){
+const product=products.find(p=>p.id===id);
+wishlist.push(product);
+localStorage.setItem("wishlist",JSON.stringify(wishlist));
+alert("Added to wishlist ❤️");
+}
+
+function buyNow(){
+window.location.href="checkout.html";
+}
+</script>
+
+</body>
+</html>
